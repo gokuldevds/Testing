@@ -27,4 +27,6 @@ Thumbs.db
 # Test artifacts
 playwright-report/
 test-results/
+simple-parity-tests/results/
+**/~$*
 **/.cache/
