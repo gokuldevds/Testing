@@ -25,8 +25,13 @@ module.exports = defineConfig({
   globalSetup:    './helpers/globalSetup.js',
   globalTeardown: './helpers/globalTeardown.js',
 
-  // Reports: HTML is generated at playwright-report/index.html
-  reporter: [['html'], ['list']],
+  // Reports: HTML is generated at playwright-report/index.html and
+  // Allure raw results are written to allure-results for later generation.
+  reporter: [
+    ['html'],
+    ['list'],
+    ['allure-playwright', { outputFolder: 'allure-results' }],
+  ],
 
   use: {
     // Base URL — all page.goto('/login') calls use this prefix
